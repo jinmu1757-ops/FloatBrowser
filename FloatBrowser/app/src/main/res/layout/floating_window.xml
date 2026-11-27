@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_window">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- 顶部：拖动区 + 地址栏 + 按钮 -->
+        <LinearLayout
+            android:id="@+id/drag_handle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="8dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="4dp">
+
+            <View
+                android:layout_width="36dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_grabber" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/address_bar"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_input"
+                    android:paddingHorizontal="10dp"
+                    android:textSize="12sp"
+                    android:singleLine="true"
+                    android:inputType="textUri"
+                    android:textColor="#333333" />
+
+                <TextView
+                    android:id="@+id/btn_go"
+                    android:layout_width="34dp"
+                    android:layout_height="30dp"
+                    android:layout_marginStart="6dp"
+                    android:gravity="center"
+                    android:text="Go"
+                    android:textSize="12sp"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/bg_primary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/win_title"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="网页"
+                    android:textSize="11sp"
+                    android:textColor="#888888" />
+
+                <TextView
+                    android:id="@+id/btn_back"
+                    style="@style/WinButton"
+                    android:text="‹" />
+
+                <TextView
+                    android:id="@+id/btn_forward"
+                    style="@style/WinButton"
+                    android:text="›" />
+
+                <TextView
+                    android:id="@+id/btn_reload"
+                    style="@style/WinButton"
+                    android:text="⟳" />
+
+                <TextView
+                    android:id="@+id/btn_expand"
+                    style="@style/WinButton"
+                    android:text="▢" />
+
+                <TextView
+                    android:id="@+id/btn_close"
+                    style="@style/WinButton"
+                    android:text="✕"
+                    android:textColor="#D33A31" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#22000000" />
+
+        <WebView
+            android:id="@+id/web_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <!-- 右下角缩放手柄：放在最后，保证盖在 WebView 上面接到触摸 -->
+    <View
+        android:id="@+id/resize_handle"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="bottom|end"
+        android:background="@drawable/bg_resize" />
+
+</FrameLayout>

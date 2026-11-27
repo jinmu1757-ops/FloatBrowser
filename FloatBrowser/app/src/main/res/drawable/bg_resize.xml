@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <!-- 右下角三角白底 + 两条斜线，暗示可拖拽缩放 -->
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M14,28 L28,28 L28,14 L14,28 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#88444444"
+        android:strokeWidth="1.4"
+        android:pathData="M18,28 L28,18 M23,28 L28,23" />
+</vector>
